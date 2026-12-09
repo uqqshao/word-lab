@@ -1,0 +1,2 @@
+Word Lab v2.0 expanded edition — 604 unique words.
+Upload all files in this folder to the root of a static HTTPS website. Open in Safari on iPad, then Add to Home Screen. Test offline after first online launch. Progress is local: export a backup before migrating. Restore the previous version backup from Progress. The curated bank is not an official or frequency-ranked NAPLAN list. Metadata is partial.

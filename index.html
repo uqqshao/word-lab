@@ -1,0 +1,609 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#173d54"><link rel="manifest" href="manifest.json"><title>Archer’s Word Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f5;color:#173d54;font:18px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:820px;margin:auto;padding:24px 18px 50px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:28px;margin:0}h2{font-size:22px}small,.muted{color:#56717c}nav,.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button,input{font:inherit;border-radius:14px;padding:13px 18px}button{border:0;background:#176b70;color:white;font-weight:650;cursor:pointer;min-height:48px}button.alt{background:#e2ecee;color:#173d54}button:disabled{opacity:.45}nav button{flex:1;font-size:15px;padding:12px}nav button.active{background:#173d54}section{background:white;border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 6px 22px #173d540b}.word{font-size:clamp(36px,7vw,60px);font-weight:750;text-align:center;margin:30px 0 14px;overflow-wrap:anywhere}.center{text-align:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#e2ecee;border-radius:16px;padding:14px;font-size:13px}.stat strong{display:block;font-size:26px}.bar{height:9px;background:#dce8e9;border-radius:10px;overflow:hidden}.bar div{height:100%;background:#278b78}select{font:inherit;padding:9px;border-radius:10px;max-width:100%}input[type=text]{width:100%;border:2px solid #b8cdd0;background:#fff}button.full{width:100%}.good{color:#17764e}.bad{color:#ab432f}.tag{display:inline-block;padding:6px 10px;background:#edf3f4;border-radius:10px;margin:4px;font-size:15px}details{margin:12px 0}summary{cursor:pointer}footer{font-size:13px;color:#56717c}label{display:block;margin:10px 0} @media(max-width:450px){main{padding:16px 12px}section{padding:18px}.stats{gap:5px}.stat{padding:9px}nav button{font-size:13px;padding:9px}}
+</style></head><body><main><header><div><small>YEAR 5 · AUSTRALIAN ENGLISH · v2.0 · expanded edition</small><h1>Archer’s Word Lab</h1></div><span style="font-size:32px">📚</span></header><div id="stats" class="stats"></div><nav id="nav"></nav><div id="app"></div><footer>Independent practice resource, not an official NAPLAN word list. Vocabulary is curated; extra word information is shown where available. Progress is saved on this browser/device. Back up regularly.</footer></main><script>
+const raw=`necessary|needed or required|必要的|Water is necessary for life.
+familiar|known from experience|熟悉的|Her voice sounded familiar.
+certain|sure; without doubt|确定的|I am certain of my answer.
+ordinary|usual or not special|普通的|It was an ordinary day.
+consider|think carefully about|考虑|Consider both choices before deciding.
+explain|make something clear|解释|Please explain your answer.
+describe|say what something is like|描述|Describe the animal in the picture.
+compare|look for similarities and differences|比较|Compare the two stories.
+contrast|show differences|对比|Contrast the two characters.
+identify|recognise or name something|识别|Identify the main idea.
+evidence|facts that support an idea|证据|Find evidence in the passage.
+infer|work out from clues|推断|Infer how the character feels.
+predict|say what may happen next|预测|Predict what will happen next.
+summarise|give the main points briefly|总结|Summarise the story in one sentence.
+purpose|the reason for doing something|目的|What is the purpose of the letter?
+audience|people who read, watch or listen|受众|The speaker addressed a young audience.
+persuade|convince someone to agree or act|说服|She tried to persuade us to recycle.
+opinion|what someone thinks or believes|观点|Give your opinion about the rule.
+argument|a reason supporting a view|论点|His argument was supported by facts.
+conclusion|the ending or final judgement|结论|Write a clear conclusion.
+sequence|the order in which things happen|顺序|Put the events in the correct sequence.
+context|the situation or surrounding words|语境|Use context to work out the meaning.
+character|a person in a story|人物|The main character was brave.
+setting|the time and place of a story|背景|The setting is a small village.
+conflict|a serious disagreement or struggle|冲突|The conflict was resolved peacefully.
+solution|an answer to a problem|解决办法|They found a clever solution.
+consequence|a result of an action|后果|Every choice has a consequence.
+cause|something that makes an event happen|原因|The cause of the delay was rain.
+effect|a change caused by something|影响|The storm had a powerful effect.
+respond|answer or react|回应|Respond to the question clearly.
+appropriate|suitable for a situation|合适的|Choose an appropriate title.
+accurate|correct and exact|准确的|The measurements were accurate.
+obvious|easy to see or understand|明显的|The answer was obvious.
+similar|almost the same|相似的|The twins have similar interests.
+various|several different kinds|各种各样的|We tried various activities.
+available|ready to be used|可用的|There were seats available.
+possible|able to happen or be done|可能的|Another answer is possible.
+probably|most likely|很可能|It will probably rain later.
+definitely|without doubt|肯定地|I will definitely be there.
+separate|keep apart; not joined|分开|Keep the clean clothes separate.
+receive|get or be given something|收到|You will receive a certificate.
+believe|think something is true|相信|I believe you can succeed.
+achieve|reach a goal through effort|实现|Practise to achieve your goal.
+experience|something that happens to you|经历|Camping was a wonderful experience.
+knowledge|information and understanding|知识|Reading builds knowledge.
+independent|able to act without help|独立的|He became an independent learner.
+responsible|having a duty to care for something|负责的|We are responsible for our pets.
+opportunity|a chance to do something|机会|This is an opportunity to learn.
+community|people living or working together|社区|Our community planted trees.
+environment|the natural surroundings|环境|We should protect the environment.
+pollution|harmful waste in air, water or land|污染|Pollution harms wildlife.
+resource|something useful that can be used|资源|Water is a valuable resource.
+conserve|protect or use carefully|节约；保护|Turn off taps to conserve water.
+survive|stay alive|生存|Desert plants survive with little water.
+adapt|change to suit a new situation|适应|Animals adapt to their habitats.
+habitat|the natural home of a living thing|栖息地|A pond is a frog’s habitat.
+observe|watch carefully|观察|Observe the changes in the plant.
+investigate|study to discover facts|调查|We will investigate the mystery.
+estimate|make a reasonable guess|估算|Estimate the length of the table.
+equivalent|equal in value or meaning|等值的|Half is equivalent to two quarters.
+measure|find the size or amount|测量|Measure the length of the rope.
+quantity|an amount or number|数量|We need a small quantity of flour.
+average|a typical or mean amount|平均值|Find the average of the scores.
+increase|become larger or greater|增加|Temperatures increase in summer.
+decrease|become smaller or less|减少|The noise began to decrease.
+particular|specific rather than general|特定的|She chose a particular book.
+frequent|happening often|频繁的|Frequent practice helps you improve.
+rare|not common|稀有的|We spotted a rare bird.
+gradual|happening slowly over time|逐渐的|There was a gradual improvement.
+sudden|happening unexpectedly|突然的|A sudden noise startled us.
+hesitate|pause because you are unsure|犹豫|Do not hesitate to ask for help.
+reluctant|not willing or eager|不情愿的|He was reluctant to leave.
+peculiar|strange or unusual|奇特的|We heard a peculiar noise.
+curious|eager to know or learn|好奇的|The curious child asked questions.
+anxious|worried or nervous|焦虑的|She felt anxious before the test.
+confident|sure of your abilities|自信的|He felt confident about the match.
+determined|firmly decided to do something|坚定的|She was determined to finish.
+exhausted|extremely tired|筋疲力尽的|He felt exhausted after the race.
+relieved|no longer worried|如释重负的|We were relieved to find the keys.
+delighted|very pleased|高兴的|She was delighted with her gift.
+disappointed|sad because hopes were not met|失望的|He was disappointed by the result.
+frustrated|upset because progress is difficult|沮丧的|She felt frustrated by the puzzle.
+astonished|extremely surprised|惊讶的|We were astonished by the trick.
+enormous|extremely large|巨大的|An enormous tree stood nearby.
+miniature|very small version of something|微型的|He built a miniature house.
+magnificent|extremely impressive or beautiful|壮丽的|The mountain view was magnificent.
+remarkable|unusual and impressive|非凡的|She made remarkable progress.
+significant|important or noticeable|重要的|There was a significant change.
+fragile|easily broken or damaged|易碎的|Handle the fragile glass carefully.
+sturdy|strong and solid|结实的|The sturdy chair held his weight.
+ancient|from a very long time ago|古老的|We visited an ancient castle.
+modern|related to the present time|现代的|The library has a modern design.
+mysterious|difficult to explain or understand|神秘的|A mysterious sound came from outside.
+spectacular|very impressive to see|壮观的|The fireworks were spectacular.
+cautious|careful to avoid danger|谨慎的|Be cautious near the road.
+generous|willing to give or share|慷慨的|The generous student shared lunch.
+sincere|honest and genuine|真诚的|She offered a sincere apology.
+essential|completely necessary|必不可少的|Sleep is essential for health.
+sufficient|enough for a purpose|足够的|We have sufficient time to finish.
+efficient|working well without wasting effort|高效的|The new method is efficient.
+although|despite the fact that|虽然|Although it rained, we played outside.
+arrange|put things in a particular order|安排|Arrange the books by size.
+attend|go to an event or place|参加|We attend school on weekdays.
+avoid|keep away from something|避免|Avoid walking on the wet floor.
+behave|act in a particular way|表现|Please behave politely at dinner.
+benefit|an advantage or helpful result|益处|Exercise has a benefit for your health.
+borrow|take something temporarily with permission|借入|May I borrow your pencil?
+brief|short in time or length|简短的|We had a brief conversation.
+calm|peaceful and not worried|平静的|Stay calm during the test.
+career|work someone does over many years|职业|She hopes for a career in science.
+celebrate|do something special for a happy event|庆祝|We celebrate his birthday in October.
+challenge|a difficult task|挑战|The puzzle was a challenge.
+choose|decide between options|选择|Choose a book to read.
+collect|bring things together|收集|We collect shells at the beach.
+combine|join things together|结合|Combine the flour and water.
+comfort|a feeling of ease or relief|安慰|The blanket gave him comfort.
+common|happening or found often|常见的|Rain is common in summer.
+complete|finish or make whole|完成|Complete the last question.
+concern|a feeling of worry|担忧|Her concern was understandable.
+connect|join or link together|连接|Connect the two points with a line.
+contain|have something inside|包含|The boxes contain books.
+continue|keep doing something|继续|Continue reading until the bell rings.
+correct|free from mistakes|正确的|Circle the correct answer.
+courage|the ability to face fear|勇气|It took courage to speak up.
+create|make something new|创造|Create a poster for the event.
+decide|make a choice|决定|We must decide where to go.
+defend|protect against harm or attack|保护|The players defend their goal.
+deliver|take something to its destination|递送|They deliver parcels each morning.
+depend|need someone or something|依赖|Plants depend on sunlight.
+detail|a small piece of information|细节|Include one important detail.
+develop|grow or improve over time|发展|Practise to develop your skills.
+different|not the same|不同的|Try a different method.
+direction|the way something moves or points|方向|Walk in the opposite direction.
+discover|find something previously unknown|发现|Scientists discover new species.
+distance|the space between two places|距离|Measure the distance between the trees.
+divide|separate into parts|划分|Divide the cake into eight pieces.
+earn|receive something through work|赚取|You can earn points by helping.
+educate|teach knowledge or skills|教育|Museums educate visitors about history.
+encounter|meet or come across|遇到|You may encounter a difficult question.
+encourage|give support or confidence|鼓励|Teachers encourage students to try.
+energy|the ability to do work or be active|能量|Food provides energy.
+enjoy|take pleasure in something|享受|I enjoy reading adventures.
+enter|go into a place|进入|Please enter through the front door.
+equal|the same in amount or value|相等的|Both teams have equal scores.
+escape|get away from danger or confinement|逃脱|The rabbit managed to escape.
+examine|look at something carefully|检查|Examine the picture for clues.
+exchange|give one thing and receive another|交换|We exchange books with friends.
+excuse|a reason given for a mistake|借口|He offered an excuse for being late.
+expect|think something is likely to happen|预期|We expect rain this afternoon.
+experiment|a test used to discover something|实验|Our experiment tested plant growth.
+express|show or communicate a thought or feeling|表达|Use words to express your feelings.
+extend|make longer or larger|延伸|Extend the line to the edge.
+fault|a mistake or weakness|过错|The fault was in the wiring.
+feature|an important part or quality|特征|A long neck is a feature of a giraffe.
+flexible|able to bend or change easily|灵活的|A flexible ruler can bend.
+focus|give attention to one thing|集中注意|Focus on the main idea.
+forecast|a prediction of future conditions|预报|The forecast suggests rain.
+former|belonging to an earlier time|以前的|Our former teacher visited today.
+friendly|kind and pleasant|友好的|The friendly dog wagged its tail.
+gather|bring together in one place|聚集|Gather your equipment before starting.
+genuine|real or sincere|真实的|His smile showed genuine happiness.
+guide|show someone the way|引导|The signs guide visitors to the hall.
+habit|something done regularly|习惯|Reading is a useful habit.
+harmful|likely to cause damage|有害的|Too much sun can be harmful.
+healthy|in good physical condition|健康的|A healthy diet includes vegetables.
+honest|truthful and fair|诚实的|Give an honest answer.
+humour|the quality of being funny|幽默|Her humour made us laugh.
+ignore|pay no attention to|忽视|Do not ignore the warning sign.
+imagine|form a picture or idea in your mind|想象|Imagine living on the moon.
+include|have as a part|包括|Include your name on the page.
+inform|give someone information|告知|Please inform your teacher of the change.
+intend|plan or mean to do something|打算|We intend to finish before lunch.
+interrupt|stop someone while they are doing something|打断|Try not to interrupt the speaker.
+introduce|present someone or something for the first time|介绍|Introduce yourself to the group.
+invent|create something that did not exist before|发明|Can you invent a new game?
+invite|ask someone to come or take part|邀请|Invite a friend to the party.
+journey|travel from one place to another|旅程|The journey took three hours.
+judge|form an opinion after considering facts|判断|Judge the entries fairly.
+label|a sign that identifies something|标签|Read the label on the bottle.
+limit|the greatest amount allowed|限制|There is a limit of ten entries.
+locate|find the position of something|定位|Locate the town on the map.
+maintain|keep something in good condition|维持|We maintain the garden each week.
+manage|control or succeed in doing something|管理|Can you manage the task alone?
+mention|refer to something briefly|提及|Did he mention the meeting?
+method|a way of doing something|方法|Try another method to solve it.
+notice|become aware of something|注意到|Did you notice the bird?
+object|a thing that can be seen or touched|物体|Place the object on the table.
+obtain|get or acquire something|获得|You must obtain permission first.
+occur|happen or take place|发生|Storms often occur in summer.
+operate|control how a machine works|操作|Learn how to operate the equipment.
+organise|arrange things in a useful order|组织|Organise your notes by topic.
+participate|take part in an activity|参与|Everyone can participate in the game.
+perform|carry out an action or show|表演|The choir will perform tonight.
+permit|allow something to happen|允许|The rules permit one extra attempt.
+pleasant|enjoyable or agreeable|令人愉快的|We had a pleasant afternoon.
+possess|have or own something|拥有|Some birds possess colourful feathers.
+prepare|make ready beforehand|准备|Prepare your bag for tomorrow.
+prevent|stop something from happening|防止|Helmets help prevent injuries.
+process|a series of steps to achieve a result|过程|Explain the process of making bread.
+produce|make or create something|生产|Plants produce oxygen.
+protect|keep safe from harm|保护|Trees help protect the soil.
+provide|give something that is needed|提供|The school will provide lunch.
+purchase|buy something|购买|We can purchase tickets online.
+quality|how good something is|质量|Check the quality of your work.
+realise|become aware of something|意识到|I did not realise the time.
+reason|an explanation for why something happens|原因|Give a reason for your choice.
+recognise|know something from seeing it before|认出|I recognise that face.
+recommend|suggest something as a good choice|推荐|I recommend this book.
+reduce|make smaller or less|减少|Turn off lights to reduce waste.
+refer|direct attention to something|参考|Refer to the diagram for help.
+reflect|think carefully about something|反思|Reflect on what you learned.
+refuse|say no to something|拒绝|They refuse to leave the injured bird.
+relate|show a connection between things|关联|Relate the example to your experience.
+remain|stay in the same place or condition|保持|Please remain seated.
+remind|help someone remember|提醒|Remind me to bring my hat.
+repair|fix something damaged|修理|We need to repair the fence.
+repeat|do or say something again|重复|Repeat the sentence aloud.
+replace|put something new in place of another|替换|Replace the broken wheel.
+require|need something|需要|Some tasks require patience.
+research|study a topic to discover information|研究|We research native animals in class.
+resolve|solve a problem or disagreement|解决|They worked together to resolve the issue.
+respect|show care or regard for someone|尊重|Respect other people's opinions.
+restore|bring back to an earlier condition|恢复|They hope to restore the old building.
+result|what happens because of an action|结果|The result surprised everyone.
+reveal|make something known or visible|揭示|The clues reveal the answer.
+review|look at something again|复习|Review your notes before the test.
+reward|something given for effort or achievement|奖励|The medal was a reward for hard work.
+select|choose from a group|选择|Select the best answer.
+share|give part of something to others|分享|Share your ideas with the class.
+situation|the circumstances at a particular time|情况|We must understand the situation.
+skill|an ability developed through practice|技能|Drawing is a useful skill.
+suggest|offer an idea for consideration|建议|Suggest a title for the story.
+support|help or hold something up|支持|Friends support each other.
+talent|a natural ability|天赋|She has a talent for music.
+temporary|lasting for only a short time|暂时的|The bridge is a temporary solution.
+thorough|complete and careful|彻底的|Make a thorough check of your work.
+tradition|a custom passed down over time|传统|Sharing a meal is a family tradition.
+transfer|move something from one place to another|转移|Transfer the water into a jug.
+transport|carry people or goods between places|运输|Trucks transport food to shops.
+unique|being the only one of its kind|独特的|Each snowflake has a unique shape.
+valuable|worth a lot or very useful|有价值的|Her advice was valuable.
+variety|a range of different things|多样性|The garden has a variety of flowers.
+volunteer|offer to help without being forced|志愿|We volunteer at the school fair.
+wander|move about without a fixed direction|漫游|We wander along the beach.
+witness|a person who sees an event happen|目击者|A witness described the accident.
+ability|skill or power to do something|能力|She has the ability to solve puzzles.|noun|skill, capability
+absent|not present|缺席的|Tom was absent from school.|adjective|away|present
+accept|agree to take something|接受|Please accept my apology.|verb|receive|reject
+accident|an unexpected event that causes harm|事故|The accident blocked the road.|noun|mishap
+accompany|go somewhere with someone|陪伴|A parent will accompany the group.|verb|escort
+accomplish|finish something successfully|完成|We can accomplish this task together.|verb|achieve
+account|a description of an event|叙述|She gave an account of the journey.|noun|report
+accumulate|collect more over time|积累|Leaves accumulate in the drain.|verb|gather
+accuse|say someone did something wrong|指责|Do not accuse others without proof.|verb|blame
+adaptation|a change that helps something fit its surroundings|适应|Thick fur is an adaptation to cold weather.|noun
+admire|think highly of someone or something|钦佩|I admire her courage.|verb|respect
+admit|agree that something is true|承认|He will admit his mistake.|verb|acknowledge|deny
+adopt|choose to use a new idea or method|采用|The team will adopt a new strategy.|verb
+advance|move forward or make progress|前进|The hikers advance towards the summit.|verb|progress|retreat
+advantage|something that helps you succeed|优势|Height can be an advantage in basketball.|noun|benefit|disadvantage
+adventure|an exciting or unusual experience|冒险|The camping trip was an adventure.|noun
+advertise|tell people about something to attract interest|宣传|They advertise the school concert.|verb|promote
+advice|a suggestion about what to do|建议|She asked her teacher for advice.|noun|guidance
+advise|give a suggestion about what to do|建议|I advise you to check your answer.|verb|recommend
+affect|cause a change in something|影响|Rain can affect our plans.|verb|influence
+affection|a feeling of fondness or love|喜爱|The dog showed affection for its owner.|noun|fondness
+afford|have enough money or time for something|负担得起|We cannot afford a new bike yet.|verb
+alert|watchful and ready to notice danger|警觉的|Stay alert near the road.|adjective|watchful|unaware
+allow|give permission|允许|The rules allow two attempts.|verb|permit|forbid
+alternative|another possible choice|替代选择|Walking is an alternative to driving.|noun|option
+amaze|surprise someone greatly|使惊奇|The magic tricks amaze the audience.|verb|astonish
+ambition|a strong wish to achieve something|抱负|Her ambition is to become a scientist.|noun|aspiration
+analyse|study something carefully in parts|分析|We analyse the results of the test.|verb|examine
+ancestor|a family member from long ago|祖先|His ancestor arrived by ship.|noun|forebear|descendant
+announce|make information known publicly|宣布|They will announce the winner soon.|verb|declare
+anticipate|expect something to happen|预期|We anticipate heavy rain tomorrow.|verb|expect
+apologise|say you are sorry|道歉|You should apologise for the mistake.|verb
+appeal|make a serious request|呼吁|The charity made an appeal for help.|noun|request
+appear|come into sight|出现|Stars appear after sunset.|verb|emerge|disappear
+appreciate|recognise the value of something|感激；欣赏|I appreciate your help.|verb|value
+approach|move closer to something|接近|We approach the bridge slowly.|verb|near|withdraw
+approve|officially accept or agree to something|批准|The principal will approve the plan.|verb|accept|reject
+approximately|close to a stated amount|大约|The journey takes approximately one hour.|adverb|roughly|exactly
+argue|give reasons for a point of view|论证；争论|They argue that recycling saves resources.|verb|debate
+arise|begin to happen or exist|出现|Problems may arise during the project.|verb|emerge
+artificial|made by people rather than nature|人造的|The pitch has artificial grass.|adjective|synthetic|natural
+assist|help someone|协助|Older pupils assist younger readers.|verb|help|hinder
+assume|accept something as true without proof|假设|Do not assume the answer is correct.|verb|suppose
+attach|fasten one thing to another|连接|Attach the label to the box.|verb|fasten|detach
+attempt|try to do something|尝试|We will attempt the harder question.|verb|try
+attract|draw interest or attention|吸引|Bright flowers attract bees.|verb|draw|repel
+authority|the power to make decisions or enforce rules|权力|The referee has authority on the court.|noun|power
+balance|a steady position or fair distribution|平衡|Keep your balance on the beam.|noun|stability
+barrier|something that blocks movement or progress|障碍|The fence forms a barrier.|noun|obstacle
+basic|simple and most important|基础的|We learnt the basic rules first.|adjective|fundamental|advanced
+bitter|having a sharp unpleasant taste|苦的|The medicine tasted bitter.|adjective||sweet
+blame|hold someone responsible for a mistake|责怪|Do not blame your partner.|verb|accuse
+blend|mix together smoothly|混合|Blend the colours with a brush.|verb|mix
+bold|brave or confident|大胆的|She made a bold decision.|adjective|daring|timid
+boundary|a line marking the edge of an area|边界|The creek marks the boundary.|noun|border
+brilliant|extremely clever or impressive|出色的|That was a brilliant solution.|adjective|excellent
+burden|a heavy load or difficult responsibility|负担|The heavy bag became a burden.|noun|load
+capable|having the skill needed to do something|有能力的|She is capable of leading the team.|adjective|competent|incapable
+capacity|the amount something can hold|容量|The tank has a capacity of fifty litres.|noun|volume
+capture|catch or record something|捕捉|The camera can capture the sunset.|verb|record
+casual|relaxed or informal|随意的|We wore casual clothes to the picnic.|adjective|informal|formal
+caution|care taken to avoid danger|谨慎|Cross the stream with caution.|noun|care
+cease|stop happening or doing something|停止|The noise will cease at dusk.|verb|stop|begin
+certainly|without doubt|当然|I will certainly try my best.|adverb|definitely
+circumstance|a condition affecting an event|情况|An unusual circumstance delayed the race.|noun|condition
+citizen|a legally recognised member of a country|公民|A citizen has rights and responsibilities.|noun
+civilisation|a developed human society|文明|The ancient civilisation built roads.|noun|society
+clarify|make something easier to understand|澄清|Please clarify the instructions.|verb|explain|confuse
+classify|sort things into groups|分类|We classify animals by their features.|verb|categorise
+coastal|near the sea|沿海的|We visited a coastal town.|adjective||inland
+collapse|fall down suddenly|倒塌|The weak bridge may collapse.|verb|crumble
+colleague|someone you work with|同事|Her colleague helped with the project.|noun|co-worker
+command|an order to do something|命令|The dog obeyed the command.|noun|instruction
+commence|begin|开始|The ceremony will commence at noon.|verb|start|finish
+commit|promise to do or support something|承诺|We commit to practising daily.|verb|pledge
+communicate|share information or ideas|交流|Bees communicate through movement.|verb|convey
+companion|someone who spends time with you|同伴|The dog was a loyal companion.|noun|partner
+compete|try to win against others|竞争|Teams compete for the trophy.|verb
+complain|say that you are unhappy about something|抱怨|People complain when the bus is late.|verb|protest
+complex|made of many connected parts|复杂的|The machine has a complex design.|adjective|complicated|simple
+component|one part of a larger thing|组成部分|Each component has a purpose.|noun|part
+compose|create a piece of music or writing|创作|She will compose a short song.|verb|write
+concentrate|give full attention to something|集中注意力|Please concentrate on your reading.|verb|focus
+concept|a general idea|概念|The teacher explained the concept of gravity.|noun|idea
+conduct|carry out an activity|进行|We conduct an experiment in class.|verb|perform
+confirm|show that something is true or definite|确认|The email will confirm the booking.|verb|verify
+confuse|make someone unsure or unable to understand|使困惑|Similar names can confuse readers.|verb|puzzle|clarify
+congratulate|praise someone for an achievement|祝贺|We congratulate the winning team.|verb
+conscious|awake and aware of surroundings|有意识的|The injured player was conscious.|adjective|aware|unconscious
+consist|be made up of particular parts|由…组成|The teams consist of five players each.|verb
+constant|continuing without change|持续的|A constant noise came from the fan.|adjective|steady|variable
+construct|build something|建造|We construct a model bridge.|verb|build|destroy
+consult|ask someone for information or advice|咨询|Consult a dictionary for the spelling.|verb|ask
+consume|use up or eat something|消耗|Cars consume fuel.|verb|use
+contact|communication or touching|联系；接触|Keep in contact with your group.|noun|communication
+contribute|give something to help a shared effort|贡献|Everyone can contribute an idea.|verb|assist
+convenient|easy and suitable for a purpose|方便的|The bus stop is in a convenient location.|adjective|handy|inconvenient
+convince|make someone believe something|使信服|The facts may convince the reader.|verb|persuade
+cooperate|work together towards a goal|合作|We cooperate during group tasks.|verb|collaborate
+coordinate|organise parts so they work together|协调|The captain will coordinate the team.|verb|organise
+correspond|match or agree with something|对应|The symbols correspond to the map key.|verb|match
+crucial|extremely important|至关重要的|Water is crucial for survival.|adjective|essential|unimportant
+cultivate|grow plants or develop a quality|培养；种植|We cultivate vegetables in the garden.|verb|grow
+damage|harm that makes something less useful|损害|The storm caused damage to the roof.|noun|harm
+debate|a discussion with opposing viewpoints|辩论|Our class held a debate about homework.|noun|discussion
+decay|slowly rot or break down|腐烂|Fallen leaves decay on the ground.|verb|rot
+deceive|make someone believe something false|欺骗|False claims can deceive customers.|verb|mislead
+declare|state something clearly or publicly|宣布|The judges will declare a winner.|verb|announce
+decline|become less or refuse politely|下降；拒绝|The number of visitors may decline.|verb|decrease|increase
+decorate|make something look more attractive|装饰|We decorate the hall for the party.|verb|adorn
+dedicate|give time or effort to a purpose|投入|Athletes dedicate hours to training.|verb|devote
+delay|make something happen later|延迟|Heavy rain may delay the match.|verb|postpone
+deliberate|done intentionally after thought|故意的；深思熟虑的|It was a deliberate choice.|adjective|intentional|accidental
+demonstrate|show how something works or is true|展示；证明|Please demonstrate your method.|verb|show
+dense|closely packed together|密集的|We walked through dense forest.|adjective|thick|sparse
+deny|say that something is not true|否认|He did not deny the mistake.|verb|reject|admit
+depart|leave a place|离开|The trains depart on time.|verb|leave|arrive
+depict|show or describe something|描绘|The paintings depict village life.|verb|portray
+deposit|put something in a place for keeping|存放|Deposit the coins in the box.|verb|place|withdraw
+derive|get something from a source|获得；源自|Plants derive energy from sunlight.|verb|obtain
+deserve|be worthy of something|值得|You deserve praise for your effort.|verb|merit
+despair|a complete loss of hope|绝望|She felt despair after losing the map.|noun|hopelessness|hope
+despite|even though something exists or happens|尽管|We played despite the rain.|preposition
+detect|notice or discover something hidden|察觉|Sensors detect movement.|verb|discover
+determine|find out or decide|确定|Measure the sides to determine the area.|verb|establish
+devote|give time or effort to something|投入|They devote time to helping others.|verb|dedicate
+diminish|become or make smaller|减少|The sound began to diminish.|verb|decrease|increase
+disagree|have a different opinion|不同意|We can disagree politely.|verb|differ|agree
+disaster|an event causing great harm|灾难|The flood was a disaster for the town.|noun|catastrophe
+discipline|self-control or training in rules|自律；纪律|Learning music requires discipline.|noun|self-control
+disguise|change appearance to hide identity|伪装|The spy wore a clever disguise.|noun|costume
+dismiss|send away or reject an idea|解散；驳回|Do not dismiss a useful suggestion.|verb|reject
+display|show something for others to see|展示|We display our work on the wall.|verb|exhibit|hide
+distinct|clearly different or separate|不同的；清晰的|The bird has a distinct call.|adjective|separate
+distinguish|recognise the difference between things|区分|Can you distinguish the two sounds?|verb|differentiate
+distribute|give out among several people|分发|Please distribute the worksheets.|verb|allocate|collect
+diverse|including many different kinds|多样的|Australia has diverse wildlife.|adjective|varied|uniform
+domestic|relating to the home or own country|家庭的；国内的|The airport has a domestic terminal.|adjective||international
+doubt|a feeling of uncertainty|怀疑|I had no doubt about her honesty.|noun|uncertainty|certainty
+durable|able to last a long time|耐用的|The bag is made from durable fabric.|adjective|sturdy|fragile
+eager|very keen to do something|渴望的|The children were eager to start.|adjective|keen|reluctant
+echo|a sound repeated by reflection|回声|We heard an echo in the cave.|noun
+economical|using little money or resources|节约的|Cycling is an economical way to travel.|adjective|thrifty|wasteful
+effective|producing the wanted result|有效的|The new method was effective.|adjective|successful|ineffective
+effort|physical or mental work|努力|The project required great effort.|noun|work
+elect|choose by voting|选举|Students elect a class representative.|verb|choose
+eliminate|remove completely|消除|We eliminate incorrect answers first.|verb|remove
+embarrass|make someone feel ashamed or awkward|使尴尬|Do not embarrass your friend in public.|verb
+emerge|come into view|出现|Butterflies emerge from their chrysalises.|verb|appear|disappear
+emotion|a strong feeling|情感|Joy is a positive emotion.|noun|feeling
+emphasise|give special importance to something|强调|The signs emphasise road safety.|verb|stress
+enable|make something possible|使能够|Ramps enable wheelchair access.|verb|allow|prevent
+endure|suffer or last through something difficult|忍受|Camels endure long periods without water.|verb|withstand
+engage|take part or attract attention|参与；吸引|The games engage young readers.|verb|involve
+enhance|improve the quality of something|增强|Details enhance a story.|verb|improve
+entertain|amuse or interest someone|娱乐|The performers entertain the crowd.|verb|amuse
+enthusiasm|strong interest and excitement|热情|She showed enthusiasm for science.|noun|eagerness
+entire|whole or complete|整个的|We cleaned the entire classroom.|adjective|whole|partial
+envious|wanting something another person has|羡慕的；嫉妒的|He felt envious of her new bike.|adjective|jealous
+establish|set up or prove something|建立；证实|The students establish rules for the club.|verb|found
+evaluate|judge the quality or value of something|评估|We evaluate each design before choosing.|verb|assess
+eventually|in the end after some time|最终|The seeds eventually began to grow.|adverb|finally
+exaggerate|make something seem greater than it is|夸大|Do not exaggerate the size of the fish.|verb|overstate
+exceed|go beyond a limit|超过|Do not exceed the speed limit.|verb|surpass
+exception|something that does not follow a rule|例外|There is one exception to this rule.|noun
+excessive|more than is reasonable|过多的|Excessive noise can disturb neighbours.|adjective|extreme|moderate
+exclude|leave out or keep apart|排除|Do not exclude anyone from the game.|verb|omit|include
+expand|become or make larger|扩展|Gases expand when heated.|verb|enlarge|contract
+explore|travel through or investigate|探索|We explore the rock pools at low tide.|verb|investigate
+expose|make visible or leave unprotected|暴露|The wind can expose tree roots.|verb|reveal|cover
+external|on or relating to the outside|外部的|Check the external surface for cracks.|adjective|outer|internal
+extraordinary|very unusual or impressive|非凡的|The bird made an extraordinary journey.|adjective|remarkable|ordinary
+factual|based on facts|基于事实的|Write a factual report about whales.|adjective||fictional
+fascinate|interest someone greatly|使着迷|Space missions fascinate many children.|verb|captivate
+favour|prefer or support|偏爱；支持|Many students favour shorter lessons.|verb|prefer
+feeble|very weak|虚弱的|A feeble light came from the torch.|adjective|weak|strong
+fierce|strong, violent or intense|猛烈的|A fierce wind shook the trees.|adjective|intense|gentle
+finalise|finish the details of something|完成|We must finalise our plans today.|verb|complete
+flourish|grow or develop successfully|茁壮成长|Native plants flourish after rain.|verb|thrive|decline
+forbid|order that something must not happen|禁止|The rules forbid rough play.|verb|prohibit|allow
+fortunate|having good luck|幸运的|We were fortunate to find shelter.|adjective|lucky|unfortunate
+fundamental|basic and very important|根本的|Trust is fundamental to friendship.|adjective|essential
+furthermore|in addition to what was said|此外|Furthermore, the plan saves water.|adverb|moreover
+generation|people born around the same time|一代人|Each generation learns new skills.|noun
+gentle|kind or not forceful|温和的|Use a gentle touch with the kitten.|adjective|mild|rough
+gesture|a movement expressing an idea or feeling|手势|A wave is a friendly gesture.|noun|signal
+glimpse|a brief view of something|一瞥|We caught a glimpse of the dolphin.|noun|peek
+gloomy|dark or sad|阴暗的；忧郁的|The sky looked gloomy before the storm.|adjective|dull|cheerful
+gorgeous|very beautiful|华丽的；美丽的|The garden looked gorgeous in spring.|adjective|beautiful
+grateful|feeling thankful|感激的|I am grateful for your kindness.|adjective|thankful|ungrateful
+guarantee|promise that something will happen|保证|Practice does not guarantee victory.|verb|promise
+hazard|a possible source of danger|危险隐患|Broken glass is a hazard.|noun|risk
+harsh|severe or unpleasant|严厉的；恶劣的|The plants survived a harsh winter.|adjective|severe|mild
+heroic|showing great bravery|英勇的|The rescue was a heroic effort.|adjective|brave|cowardly
+hollow|empty inside|中空的|A possum hid in the hollow trunk.|adjective||solid
+humble|not thinking you are better than others|谦虚的|The champion remained humble.|adjective|modest|arrogant
+ideal|perfect for a purpose|理想的|The park is an ideal place for a picnic.|adjective|perfect
+illustrate|explain with pictures or examples|说明；插图|Use a diagram to illustrate the process.|verb|demonstrate
+immense|extremely large|巨大的|The ocean is an immense body of water.|adjective|enormous|tiny
+imply|suggest something without saying it directly|暗示|Her words imply that she is worried.|verb|suggest
+impress|make someone admire something|使钦佩|His skill will impress the judges.|verb|astonish
+improve|make or become better|改善|Reading can improve your vocabulary.|verb|enhance|worsen
+incident|an event, often unusual or unpleasant|事件|The teacher reported the incident.|noun|event
+indicate|show or point out something|表明|Dark clouds indicate possible rain.|verb|signal
+individual|one person or thing considered separately|个体|Each individual has a role.|noun|person
+inevitable|certain to happen|不可避免的|Some mistakes are inevitable when learning.|adjective|unavoidable|avoidable
+influence|power to affect someone or something|影响|Friends can have a positive influence.|noun|impact
+initial|happening at the beginning|最初的|Our initial plan was too difficult.|adjective|first|final
+innocent|not guilty of doing wrong|无辜的|The evidence showed he was innocent.|adjective||guilty
+inspect|look at something carefully|检查|The mechanic will inspect the brakes.|verb|examine
+inspire|make someone want to do something|激励|Good stories inspire young writers.|verb|motivate
+instant|happening immediately|立即的|The message received an instant reply.|adjective|immediate
+intense|very strong or extreme|强烈的|The players trained in intense heat.|adjective|extreme|mild
+interpret|explain or understand the meaning of something|解读|We interpret the clues in the story.|verb|explain
+interval|a period between two events|间隔|There was a short interval between songs.|noun|gap
+involve|include someone or something in an activity|涉及|The games involve teamwork.|verb|include|exclude
+isolate|separate from others|隔离|We isolate the damaged part of the machine.|verb|separate|connect
+jealous|upset because someone has something you want|嫉妒的|She felt jealous of his prize.|adjective|envious
+justify|give good reasons for something|证明合理|Use evidence to justify your answer.|verb|defend
+keen|very interested or eager|热衷的|He is keen to learn the saxophone.|adjective|eager|reluctant
+landscape|the visible features of an area of land|风景|The artist painted a mountain landscape.|noun|scenery
+legend|an old story passed down through time|传说|The legend tells of a brave explorer.|noun|myth
+lengthy|taking a long time or containing many words|冗长的|The class listened to a lengthy speech.|adjective|long|brief
+liberty|freedom to act or choose|自由|People value liberty and fairness.|noun|freedom
+lively|full of energy and activity|活泼的|We had a lively discussion.|adjective|energetic|dull
+logical|based on clear reasoning|合乎逻辑的|That is a logical explanation.|adjective|reasonable|illogical
+loyal|faithful to someone or something|忠诚的|The dog was a loyal friend.|adjective|faithful|disloyal
+luminous|giving off light|发光的|The watch has a luminous display.|adjective|glowing
+major|more important or larger|主要的|Traffic is a major problem in the city.|adjective|important|minor
+minor|less important or smaller|次要的|The bike needed a minor repair.|adjective|small|major
+maximum|the greatest possible amount|最大值|The maximum score is twenty.|noun||minimum
+minimum|the smallest possible amount|最小值|The minimum age is ten.|noun||maximum
+memorable|worth remembering|难忘的|It was a memorable holiday.|adjective|unforgettable
+migrate|move from one region to another|迁徙|Some birds migrate each year.|verb
+mislead|cause someone to believe something incorrect|误导|Advertisements can mislead buyers.|verb|deceive
+moderate|not extreme or excessive|适度的|We exercised at a moderate pace.|adjective|reasonable|extreme
+modify|make a partial change to something|修改|We modify our design after testing.|verb|adjust
+monitor|check something regularly|监测|Scientists monitor the river level.|verb|observe
+motive|a reason for doing something|动机|The detective searched for a motive.|noun|reason
+mutual|shared by two or more people|相互的|The partners showed mutual respect.|adjective|shared
+narrate|tell a story or describe events|叙述|She will narrate the school play.|verb|tell
+negotiate|discuss something to reach agreement|协商|The teams negotiate the rules.|verb|bargain
+numerous|many in number|众多的|Numerous birds gathered near the lake.|adjective|many|few
+obstacle|something blocking progress|障碍|A fallen branch was an obstacle.|noun|barrier
+obtainable|able to be acquired|可获得的|The materials are easily obtainable.|adjective|available|unavailable
+occasion|a particular time or event|场合|The concert was a special occasion.|noun|event
+occupy|fill a space or use time|占据|The books occupy two shelves.|verb|fill|vacate
+omit|leave something out|省略|Do not omit the final sentence.|verb|exclude|include
+oppose|disagree with or act against|反对|Some residents oppose the plan.|verb|resist|support
+optimistic|expecting good things to happen|乐观的|She remained optimistic about the result.|adjective|hopeful|pessimistic
+option|a possible choice|选项|Cycling is another option.|noun|alternative
+origin|the place or point where something begins|起源|We traced the origin of the river.|noun|source
+outline|give the main points of something|概述|Outline your ideas before writing.|verb|summarise
+outcome|the final result of an action|结果|The outcome of the experiment surprised us.|noun|result
+overcome|successfully deal with a difficulty|克服|We can overcome this problem together.|verb|conquer
+parallel|side by side and never meeting|平行的|Draw two parallel lines.|adjective
+partial|not complete|部分的|The clouds gave us partial shade.|adjective|incomplete|complete
+patient|able to wait calmly|耐心的|Be patient while the paint dries.|adjective|tolerant|impatient
+peculiarity|an unusual feature|特点；怪异之处|The bird has one interesting peculiarity.|noun|oddity
+permanent|lasting or intended to last indefinitely|永久的|The ink left a permanent mark.|adjective|lasting|temporary
+persist|keep going despite difficulty|坚持|If you persist, the skill will improve.|verb|persevere|quit
+perspective|a way of looking at something|观点；视角|Try to understand her perspective.|noun|viewpoint
+physical|relating to the body or material things|身体的；物理的|Swimming is a physical activity.|adjective|bodily
+plausible|seeming reasonable or possible|貌似合理的|His explanation sounded plausible.|adjective|believable|implausible
+plentiful|available in large amounts|丰富的|Fresh fruit was plentiful at the market.|adjective|abundant|scarce
+portray|show or describe a person or thing|描绘|The actors portray historical figures.|verb|depict
+positive|hopeful or favourable|积极的|She kept a positive attitude.|adjective|optimistic|negative
+precise|exact and accurate|精确的|We need a precise measurement.|adjective|exact|imprecise
+preserve|keep something safe or unchanged|保护；保存|We preserve historic buildings.|verb|protect|destroy
+previous|happening before the present one|先前的|Check the previous page for clues.|adjective|earlier|subsequent
+primary|first or most important|主要的|Safety is our primary concern.|adjective|main|secondary
+principle|a basic rule or belief|原则|Fairness is an important principle.|noun|rule
+priority|something that matters most|优先事项|Finishing the report is our priority.|noun
+proceed|continue or move forward|继续|We may proceed to the next question.|verb|continue|stop
+prohibit|officially forbid something|禁止|The rules prohibit littering.|verb|forbid|permit
+promote|encourage or help something develop|促进|Exercise can promote good health.|verb|encourage
+proportion|a part compared with a whole|比例|A large proportion of the class agreed.|noun|fraction
+propose|suggest a plan or idea|提出|We propose a new recycling system.|verb|suggest
+prospect|a possibility of something happening|前景；可能性|The prospect of a holiday excited us.|noun|possibility
+public|open or relating to everyone|公共的|The public library is free to visit.|adjective||private
+punctual|arriving at the correct time|准时的|Be punctual for the rehearsal.|adjective|prompt|late
+pursue|follow or try to achieve something|追求|She will pursue her dream of writing.|verb|seek
+random|chosen without a fixed pattern|随机的|Pick a random number from the list.|adjective||planned
+rapid|happening very quickly|迅速的|The plant showed rapid growth.|adjective|swift|slow
+recover|return to a normal or healthy state|恢复|The injured player will recover with rest.|verb|heal
+region|a particular area|地区|Rain is common in this region.|noun|area
+regret|feel sorry about something that happened|后悔|I regret missing the concert.|verb
+reject|refuse to accept something|拒绝|The judges may reject an incomplete entry.|verb|refuse|accept
+reliable|able to be trusted|可靠的|We need a reliable source of information.|adjective|dependable|unreliable
+relevant|closely connected to the subject|相关的|Include only relevant details.|adjective|related|irrelevant
+remark|a spoken or written comment|评论|Her remark made us smile.|noun|comment
+remote|far away from other places|偏远的|They visited a remote island.|adjective|distant|nearby
+represent|stand for or act on behalf of something|代表|These symbols represent different animals.|verb|symbolise
+reputation|what people generally think of someone|声誉|The school has a good reputation.|noun|standing
+request|ask politely for something|请求|You may request extra time.|verb|ask
+resemble|look like or be similar to|类似|The twins resemble each other.|verb
+resist|try to prevent or withstand something|抵抗|The coating helps metal resist rust.|verb|oppose
+restrict|limit what is allowed|限制|Signs restrict access to the building.|verb|limit
+retain|keep rather than lose something|保留|The soil can retain water.|verb|keep|lose
+retreat|move away or back from danger|撤退|The animals retreat into the forest.|verb|withdraw|advance
+reverse|change to the opposite direction|反转|Reverse the order of the numbers.|verb|invert
+rigid|stiff and difficult to bend|坚硬的|The frame is made of rigid plastic.|adjective|stiff|flexible
+route|a way from one place to another|路线|We chose a shorter route home.|noun|path
+rural|relating to the countryside|乡村的|The farm is in a rural area.|adjective||urban
+sacrifice|give up something important for a purpose|牺牲|She made a sacrifice to help her friend.|noun
+scarce|available in very small amounts|稀缺的|Water was scarce during the drought.|adjective|rare|plentiful
+scatter|spread in different directions|散开|The wind will scatter the seeds.|verb|disperse|gather
+scheme|an organised plan|计划|The council began a recycling scheme.|noun|plan
+secure|safe and firmly fixed|安全的；牢固的|Check that the gate is secure.|adjective|safe|insecure
+sensible|showing good judgement|明智的|Wearing a helmet is a sensible choice.|adjective|wise|foolish
+sensitive|easily affected by changes or feelings|敏感的|Some plants are sensitive to frost.|adjective
+severe|very serious or harsh|严重的|The storm caused severe damage.|adjective|extreme|mild
+shelter|protection from weather or danger|庇护|We found shelter under a large tree.|noun|refuge
+slight|small in amount or degree|轻微的|There was a slight change in temperature.|adjective|minor|major
+sophisticated|advanced or complex in design|复杂精密的|The robot uses sophisticated sensors.|adjective|advanced|simple
+source|where something comes from|来源|The spring is a source of fresh water.|noun|origin
+specific|clearly defined or particular|具体的|Give a specific example in your answer.|adjective|particular|general
+stable|firm or unlikely to change|稳定的|The table is stable on the flat floor.|adjective|steady|unstable
+strategy|a plan for reaching a goal|策略|Our strategy was to pass the ball quickly.|noun|plan
+strengthen|make something stronger|加强|Training can strengthen your muscles.|verb|reinforce|weaken
+substantial|large in amount or importance|大量的；重要的|The team made substantial progress.|adjective|considerable|slight
+substitute|use one thing instead of another|替代|You can substitute water for milk.|verb|replace
+succeed|achieve a desired goal|成功|You can succeed through practice.|verb|achieve|fail
+suitable|right for a particular purpose|合适的|Choose suitable shoes for hiking.|adjective|appropriate|unsuitable
+sustain|keep something going over time|维持|Rain helps sustain plant growth.|verb|maintain
+symbol|a sign that represents something|符号|A dove is a symbol of peace.|noun|sign
+sympathy|care for someone who is suffering|同情|We expressed sympathy for the injured player.|noun|compassion
+tackle|make an effort to deal with a problem|处理|We tackle the hardest question first.|verb|address
+tendency|a usual way of behaving or developing|倾向|He has a tendency to rush his work.|noun|inclination
+tension|a feeling of worry or strained relations|紧张|There was tension before the final match.|noun|strain|relaxation
+territory|an area of land controlled by someone|领地|The birds defend their territory.|noun|area
+therefore|for that reason|因此|It was raining; therefore, we stayed inside.|adverb|thus
+thrive|grow or develop well|茁壮成长|These plants thrive in warm weather.|verb|flourish|decline
+tolerate|accept or endure something unpleasant|容忍|Some animals tolerate extreme heat.|verb|endure
+transform|change greatly in form or appearance|转变|Paint can transform a dull room.|verb|change
+transparent|allowing light to pass through clearly|透明的|The lid is made of transparent plastic.|adjective|clear|opaque
+tremendous|very great in size or amount|巨大的|The team made a tremendous effort.|adjective|enormous
+triumph|a great victory or success|胜利|Winning the final was a triumph.|noun|victory|defeat
+ultimate|final or most important|最终的|Our ultimate goal is to improve.|adjective|final|initial
+uncertain|not sure or definite|不确定的|I am uncertain about the answer.|adjective|unsure|certain
+undergo|experience a process or change|经历|The caterpillars undergo a major change.|verb|experience
+uniform|the same throughout|一致的|The tiles are uniform in size.|adjective|consistent|varied
+urgent|needing immediate attention|紧急的|The injured bird needed urgent care.|adjective|pressing
+urban|relating to a town or city|城市的|Many people live in urban areas.|adjective||rural
+utilise|make practical use of something|利用|We utilise rainwater in the garden.|verb|use
+valid|well founded or officially acceptable|有效的；合理的|She gave a valid reason for leaving.|adjective|sound|invalid
+vanish|disappear suddenly|消失|The stars vanish in daylight.|verb|disappear|appear
+vast|extremely large|广阔的|Australia has vast areas of desert.|adjective|immense|tiny
+venture|go somewhere that may be risky|冒险前往|Do not venture beyond the marked path.|verb
+verify|check that something is true|核实|Use another source to verify the facts.|verb|confirm
+versatile|able to be used in many ways|多用途的|A versatile tool can perform several tasks.|adjective|adaptable
+vibrant|bright or full of energy|充满活力的|The painting uses vibrant colours.|adjective|bright|dull
+visible|able to be seen|可见的|The moon was visible above the trees.|adjective||invisible
+vital|extremely important or necessary|至关重要的|Clean water is vital for health.|adjective|essential|unimportant
+vivid|producing a clear, strong impression|生动的|The writer gave a vivid description.|adjective|graphic|vague
+vulnerable|easily harmed or affected|脆弱的|Young animals are vulnerable to predators.|adjective|defenceless|protected
+withdraw|move back or take something away|撤回|Please withdraw your hand from the machine.|verb|remove|insert
+withstand|resist something without being damaged|承受|The bridge can withstand strong winds.|verb|endure
+wondrous|causing wonder or amazement|奇妙的|We saw a wondrous display of stars.|adjective|marvellous`;
+const W=raw.split('\n').map(x=>{let [w,d,c,e,p='',syn='',ant='',family='']=x.trim().split('|');return {w,d,c,e,p,syn,ant,family}});const enrichment={"necessary": ["adjective", "essential", "unnecessary", "necessity, necessarily"], "familiar": ["adjective", "well known", "unfamiliar", "familiarity, familiarise"], "certain": ["adjective", "sure", "uncertain", "certainty, certainly"], "ordinary": ["adjective", "usual", "extraordinary", "ordinarily"], "consider": ["verb", "think about", "", "consideration, considerate"], "explain": ["verb", "clarify", "", "explanation, explanatory"], "describe": ["verb", "depict", "", "description, descriptive"], "compare": ["verb", "examine similarities", "", "comparison, comparable"], "contrast": ["verb", "distinguish", "", "contrasting"], "identify": ["verb", "recognise", "", "identity, identification"], "evidence": ["noun", "proof", "", "evident"], "infer": ["verb", "deduce", "", "inference"], "predict": ["verb", "forecast", "", "prediction, predictable"], "summarise": ["verb", "outline", "", "summary"], "persuade": ["verb", "convince", "", "persuasion, persuasive"], "reluctant": ["adjective", "unwilling, hesitant", "willing, eager", "reluctance, reluctantly"], "astonished": ["adjective", "amazed, surprised", "unsurprised", "astonish, astonishment, astonishing"], "significant": ["adjective", "important", "insignificant", "significance, significantly"], "consequence": ["noun", "result, outcome", "", "consequently"], "peculiar": ["adjective", "unusual, odd", "ordinary", "peculiarity"], "exhausted": ["adjective", "extremely tired", "rested", "exhaust, exhaustion"], "enormous": ["adjective", "huge, immense", "tiny", "enormously"], "remarkable": ["adjective", "exceptional", "ordinary", "remark, remarkably"], "hesitate": ["verb", "pause", "", "hesitation, hesitant"], "confident": ["adjective", "self-assured", "unsure", "confidence, confidently"], "fragile": ["adjective", "delicate", "sturdy", "fragility"], "generous": ["adjective", "giving", "selfish", "generosity, generously"], "efficient": ["adjective", "productive", "inefficient", "efficiency, efficiently"]};for(const x of W){if(enrichment[x.w]) [x.p,x.syn,x.ant,x.family]=enrichment[x.w]}function extra(x){return [x.p?`<p class="muted">${x.p}</p>`:'',x.syn?`<p><b>Similar words:</b> ${x.syn}</p>`:'',x.ant?`<p><b>Opposites:</b> ${x.ant}</p>`:'',x.family?`<p><b>Word family:</b> ${x.family}</p>`:''].join('')}const key='archer-word-lab-v1';const day=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const offset=n=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};let S={cursor:0,known:[],records:{},days:{}};try{const x=JSON.parse(localStorage.getItem(key));if(x)S=x}catch(e){};let tab='home',reveal=false,pos=0,queue=[],phase='meaning',feedback='',answered=false,choice='',showCN=false;const $=id=>document.getElementById(id);const target=()=>Math.max(1,Math.min(30,Number(S.target)||10));const today=()=>S.days[day()]??(S.days[day()]={selected:[],done:false});function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){alert('Progress could not be saved. Export a backup.')}}function due(){for(const [date,d] of Object.entries(S.days)){if(date<day())for(const w of d.selected){if(!S.records[w]&&word(w))S.records[w]={level:0,due:day(),last:date,misses:0}}}return Object.keys(S.records).filter(w=>S.records[w].due<=day()&&!today().selected.includes(w))}function speak(w){if(!window.speechSynthesis){alert('Speech is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(w);u.lang='en-AU';let v=speechSynthesis.getVoices().find(v=>v.lang==='en-AU');if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}function word(w){return W.find(x=>x.w===w)}function switchTab(t){tab=t;reveal=false;showCN=false;feedback='';answered=false;pos=0;phase='meaning';missed=false;queue=t==='study'?(today().done?[]:today().selected.filter(w=>S.records[w]?.last!==day())):t==='review'?due():t==='errors'?Object.keys(S.records).filter(w=>S.records[w].misses>0&&S.records[w].level===0):t==='weekly'?Object.keys(S.records).filter(w=>S.records[w].last>=offset(-7)).slice(-20):[];render()}function browseIndex(){return Math.min(S.cursor,Math.max(0,Number.isInteger(S.browse)?S.browse:S.cursor))}function jumpToWord(w){let i=W.findIndex(x=>x.w===w);if(i>=0&&i<S.cursor){S.browse=i;reveal=false;save();render()}}function moveBrowse(n){S.browse=Math.max(0,Math.min(S.cursor,browseIndex()+n));reveal=false;save();render()}function priorSelection(w){return !!S.records[w]||Object.entries(S.days).some(([date,d])=>date!==day()&&d.selected.includes(w))}function pick(known){let i=browseIndex(),x=W[i],t=today();if(!x||priorSelection(x.w)||(t.done&&t.selected.includes(x.w)))return;let selected=t.selected.includes(x.w);if(!known&&!selected&&(t.selected.length>=target()||t.done))return;S.known=S.known.filter(w=>w!==x.w);if(known){S.known.push(x.w);t.selected=t.selected.filter(w=>w!==x.w)}else if(!selected)t.selected.push(x.w);if(i===S.cursor)S.cursor++;S.browse=Math.min(i+1,S.cursor);reveal=false;save();render()}function nextPhase(){reveal=false;showCN=false;feedback='';answered=false;if(phase==='meaning'){phase='choice'}else if(phase==='choice'){phase='spelling'}else if(phase==='spelling'){phase='context'}else{pos++;phase='meaning';if(tab==='study'&&pos>=queue.length&&queue.length){today().done=true;save()}}render()}function options(x){let i=W.indexOf(x),a=[x,...[7,23,41].map(n=>W[(i+n)%W.length])];let k=i%4;return a.slice(k).concat(a.slice(0,k))}function logAnswer(kind,ok){let a=S.analytics??(S.analytics={});let d=a[day()]??(a[day()]={});let r=d[kind]??(d[kind]={total:0,correct:0});r.total++;r.correct+=ok?1:0;save()}function accuracy(days=7){let totals={};for(let [date,v] of Object.entries(S.analytics||{})){if(date<offset(1-days)||date>day())continue;for(let k of ['meaning','spelling','context']){let r=v[k];if(!r)continue;let t=totals[k]??(totals[k]={total:0,correct:0});t.total+=r.total;t.correct+=r.correct}}return totals}function dashboard(){let a=accuracy(),n=Object.keys(S.records).length,strong=Object.values(S.records).filter(r=>r.level>=4).length, learning=n-strong;return `<section><h2>Parent dashboard</h2><div class="stats"><div class="stat"><strong>${S.known.length}</strong>Self-reported known</div><div class="stat"><strong>${learning}</strong>Practising</div><div class="stat"><strong>${strong}</strong>Strong recall (level 4+)</div></div><h3>Screening progress</h3><div class="bar"><div style="width:${100*S.cursor/W.length}%"></div></div><p>${S.cursor} of ${W.length} words screened</p><h3>Last 7 days · scored answers</h3>${['meaning','spelling','context'].map(k=>{let r=a[k],pc=r?.total?Math.round(100*r.correct/r.total):null;return `<p><b>${k[0].toUpperCase()+k.slice(1)}</b> · ${pc===null?'No data yet':pc+'% ('+r.correct+'/'+r.total+')'}</p><div class="bar"><div style="width:${pc||0}%"></div></div>`}).join('')}<p class="muted">Accuracy is measured per submitted answer from this version onward. Strong recall is a review level, not proof of permanent mastery.</p><h3>Recent activity</h3>${Array.from({length:7},(_,i)=>offset(-i)).map(d=>{let a=S.analytics?.[d]||{},n=Object.values(a).reduce((sum,r)=>sum+(r.total||0),0);return `<p>${d} · ${n} scored answers · ${S.days[d]?.done?'Daily session completed':'Not completed'}</p>`}).join('')}</section>`}function checkMeaning(j){if(answered)return;let x=word(queue[pos]),ok=options(x)[j].w===x.w;answered=true;choice=ok?'good':'bad';feedback=ok?'Correct!':'Correct meaning: '+x.d;logAnswer('meaning',ok);if(!ok)missed=true;render()}function checkSpell(){if(answered)return;let a=$('answer').value.trim().toLowerCase();if(!a)return;answered=true;let ok=a===queue[pos];feedback=ok?'Correct!':'Correct spelling: '+queue[pos];logAnswer('spelling',ok);choice=ok?'good':'bad';if(!ok)missed=true;render()}let missed=false;function grade(ok){let w=queue[pos],r=S.records[w]||{level:0};let level=ok&&!missed?Math.min(r.level+1,6):0;let intervals=[1,1,3,6,13,29,60];S.records[w]={level,due:offset(intervals[level]),last:day(),attempts:(r.attempts||0)+1,misses:(r.misses||0)+(ok&&!missed?0:1)};missed=false;save();nextPhase()}function complete(){if(tab==='study'&&queue.length&&pos>=queue.length){today().done=true;save()}switchTab('home')}function render(){let t=today();$('stats').innerHTML=`<div class="stat"><strong>${S.cursor}/${W.length}</strong>Screened</div><div class="stat"><strong>${t.selected.length}/${target()}</strong>Today's words</div><div class="stat"><strong>${due().length}</strong>Review due</div>`;$('nav').innerHTML=[['home','Home'],['screen','Browse'],['study','Today'],['review','Review'],['search','Word bank'],['errors','Missed words'],['weekly','Weekly test'],['progress','Progress']].map(([k,n])=>`<button class="${tab===k?'active':'alt'}" onclick="switchTab('${k}')">${n}</button>`).join('');let h='';if(tab==='screen'){let i=browseIndex(),x=W[i],selected=x&&t.selected.includes(x.w),known=x&&S.known.includes(x.w),locked=x&&(priorSelection(x.w)||(t.done&&selected));let controls=`<div class="buttons"><button class="alt" style="flex:1" onclick="moveBrowse(-1)" ${i===0?'disabled':''}>← Previous word</button><button class="alt" style="flex:1" onclick="moveBrowse(1)" ${i>=S.cursor?'disabled':''}>Next word →</button></div>`;if(!x||(i===S.cursor&&(t.selected.length>=target()||t.done))){h=`<section class="center"><h2>${!x?'Word bank complete!':t.done?'Daily session complete!':'Daily target reached!'}</h2><p>${t.selected.length} words selected today. Go back to change a choice before studying.</p>${controls}<button onclick="switchTab('study')" ${t.selected.length?'':'disabled'}>Start learning</button></section>`}else{h=`<section class="center"><small>WORD ${i+1} · Say the meaning to yourself</small><div class="word">${x.w}</div><p class="muted" aria-live="polite">${locked?'Previously studied or selected on an earlier day — history kept':selected?'✓ Selected for today':known?'✓ Marked as known':'Not screened yet'}</p><button class="alt" onclick="speak('${x.w}')">🔊 Listen</button><p>${reveal?x.d:'Think before checking the meaning.'}</p>${reveal?`<p class="muted">${x.e}</p>${extra(x)}`:'<button class="alt" onclick="reveal=true;render()">Check meaning</button>'}<div class="buttons"><button class="alt" style="flex:1" onclick="pick(true)" ${locked?'disabled':''}>✓ I know it</button><button style="flex:1" onclick="pick(false)" ${locked||(!selected&&(t.selected.length>=target()||t.done))?'disabled':''}>＋ Learn this</button></div>${!locked&&!selected&&t.selected.length>=target()?'<p class="muted">Remove a selected word before adding another.</p>':''}${controls}<button class="alt full" onclick="switchTab('study')" ${t.selected.length?'':'disabled'}>Study selected words</button></section>`}h+=`<section><h2>Selected today</h2>${t.selected.map(w=>`<button class="alt tag" onclick="jumpToWord('${w}')">${w}</button>`).join('')||'No words selected yet.'}<p class="muted">Tap a selected word to revisit it.</p></section>`}else if(['study','review','weekly','errors'].includes(tab)){let x=word(queue[pos]);if(!x){h=`<section class="center"><h2>${queue.length?'Session complete! 🎉':'No words ready yet'}</h2><p>${queue.length?'Good work. Your review schedule is saved.':'Browse for new words or return when reviews are due.'}</p><button onclick="complete()">Finish</button></section>`}else{let blank=x.e.replace(new RegExp('\\b'+x.w+'\\b','i'),'_____');if(blank===x.e)blank='Which word means: '+x.d+'?';h=`<section><small>${tab==='review'?'REVIEW':'LEARN'} · ${pos+1}/${queue.length} · ${phase}</small><div class="bar"><div style="width:${pos/queue.length*100}%"></div></div>`;if(phase==='meaning'){h+=`<div class="center"><div class="word">${x.w}</div><button class="alt" onclick="speak('${x.w}')">🔊 Listen</button><p>${reveal?x.d:'Can you explain this word?'}</p>${reveal?`<p>${x.e}</p>${extra(x)}<button class="alt" onclick="showCN=!showCN;render()">${showCN?x.c:'Chinese hint'}</button><div class="buttons"><button class="alt" onclick="missed=true;nextPhase()">Still learning</button><button onclick="nextPhase()">I remember</button></div>`:'<button class="full" onclick="reveal=true;render()">Reveal meaning</button>'}</div>`}else if(phase==='choice'){h+=`<h2>Choose the meaning</h2><div class="word">${x.w}</div>${options(x).map((o,j)=>`<p><button class="alt full" onclick="checkMeaning(${j})" ${answered?'disabled':''}>${o.d}</button></p>`).join('')}${answered?`<p class="${choice}">${feedback}</p><button onclick="nextPhase()">Continue</button>`:''}`}else if(phase==='spelling'){h+=`<h2>Listen and spell</h2><p>${x.d}</p><button class="alt" onclick="speak('${x.w}')">🔊 Play word</button><p><input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Type the word" ${answered?'disabled':''}></p>${answered?`<p class="${choice}">${feedback}</p><button onclick="nextPhase()">Continue</button>`:'<button onclick="checkSpell()">Check spelling</button>'}`}else{h+=`<h2>Use it in context</h2><p>${blank}</p><p class="muted">${x.d}</p><input id="context" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Complete the sentence"><p id="cf"></p><button id="checkcontext" onclick="checkContext()">Check answer</button>`}h+='</section>'}}else if(tab==='home'){let dates=Object.keys(S.days).filter(d=>S.days[d].done);let streak=0,k=dates.includes(day())?0:-1;while(dates.includes(offset(k))){streak++;k--}h=`<section><h2>Welcome to Word Lab!</h2><p>Daily challenge · ${target()} new words · ${streak} day streak</p><div class="buttons"><button class="full" onclick="switchTab('review')">1. Review previous words (${due().length})</button><button class="full" onclick="switchTab('screen')">2. Discover new words (${t.selected.length}/${target()})</button><button class="full" onclick="switchTab('study')">3. Learn & test today's words ${t.done?'✓':''}</button></div><p class="muted">Aim for 15–20 minutes. Take a break if needed.</p></section><section><h2>Daily target</h2><label>New words per day <input type="number" min="1" max="30" value="${target()}" onchange="setTarget(this.value)"></label></section>`}else if(tab==='search'){h=`<section><h2>Word bank · ${W.length} words</h2><input id="searchInput" type="text" placeholder="Search words or meanings" oninput="showSearch()"><label>Filter <select id="filter" onchange="showSearch()"><option value="all">All words</option><option value="known">Originally known</option><option value="learning">Learning</option><option value="mastered">Strong recall</option><option value="new">Not screened</option></select></label><div id="results"></div></section>`}else{let n=Object.keys(S.records).length;h=dashboard()+`<section><h2>Your progress</h2><p>Originally known: <b>${S.known.length}</b></p><p>Words practised: <b>${n}</b></p><p>Strong recall (level 4+): <b>${Object.values(S.records).filter(r=>r.level>=4).length}</b></p><p>Completed daily sessions: <b>${Object.values(S.days).filter(d=>d.done).length}</b></p><p>Words remaining: <b>${W.length-S.cursor}</b></p><details><summary>Word history</summary>${Object.entries(S.records).map(([w,r])=>`<p>${w} · next review ${r.due}</p>`).join('')||'No history yet.'}</details></section><section><h2>Backup & restore</h2><button onclick="backup()">Export progress</button><label>Restore backup <input type="file" accept="application/json,.json" onchange="restore(event)"></label><p class="muted">Back up before changing device or clearing browser data.</p></section>`}$('app').innerHTML=h;if(tab==='search')showSearch();save()}function setTarget(v){S.target=Math.max(today().selected.length,Math.min(30,Math.max(1,Math.round(Number(v)||10))));save();render()}function showSearch(){let q=$('searchInput').value.toLowerCase(),f=$('filter').value;let matches=W.filter((x,i)=>(x.w+' '+x.d+' '+x.c).toLowerCase().includes(q)&&(f==='all'||f==='known'&&S.known.includes(x.w)||f==='learning'&&S.records[x.w]&&S.records[x.w].level<4||f==='mastered'&&S.records[x.w]?.level>=4||f==='new'&&i>=S.cursor));$('results').innerHTML=`<p class="muted">${matches.length} matches · showing up to 50</p>`+matches.slice(0,50).map(x=>`<details><summary>${x.w}</summary><p>${x.d}</p><p>${x.e}</p>${extra(x)}<p>${x.c}</p><button class="alt" onclick="speak('${x.w}')">Listen</button></details>`).join('')}function checkContext(){let a=$('context').value.trim().toLowerCase();if(!a)return;let ok=a===queue[pos];logAnswer('context',ok);$('cf').textContent=ok?'Correct!':'Answer: '+queue[pos];$('cf').className=ok?'good':'bad';$('context').disabled=true;$('checkcontext').textContent='Continue';$('checkcontext').onclick=()=>grade(ok)}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='word-lab-progress-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(e){try{let v=JSON.parse(await e.target.files[0].text());if(!Number.isInteger(v.cursor)||v.cursor<0||v.cursor>W.length||!Array.isArray(v.known)||!v.records||!v.days)throw Error();if(!v.known.every(w=>word(w))||!Object.keys(v.records).every(w=>word(w))||!Object.values(v.days).every(d=>Array.isArray(d.selected)&&d.selected.every(w=>word(w))))throw Error();if(confirm('Replace current progress with this backup?')){S=v;save();switchTab('home')}}catch{alert('Invalid backup file.')}}render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
